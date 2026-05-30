@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Screening System</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <textarea
+            name="job_description"
+            placeholder="Paste Job Description"
+            required>
+        </textarea>
+
+        <input
+            type="file"
+            name="resumes"
+            multiple
+            accept=".pdf"
+            required>
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if results %}
+
+    <h2>Ranking</h2>
+
+    <table>
+
+        <tr>
+            <th>Resume</th>
+            <th>Match %</th>
+        </tr>
+
+        {% for r in results %}
+
+        <tr>
+            <td>{{ r.name }}</td>
+            <td>{{ r.score }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
